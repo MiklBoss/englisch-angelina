@@ -1,0 +1,5 @@
+const CACHE="englisch-angelina-79090a29bf7c",PREFIX='englisch-angelina-',ASSETS=["./", "./Angelina_English_5_offline.html", "./family-adapter.js", "./family-learning.js", "./icons/icon-192.png", "./icons/icon-512.png", "./index.html", "./manifest.webmanifest", "./pwa.js"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'}))))));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const n of await caches.keys())if(n.startsWith(PREFIX)&&n!==CACHE)await caches.delete(n);await self.clients.claim();})()));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;
+e.respondWith((async()=>{const c=await caches.open(CACHE);if(r.mode==='navigate'){try{const x=await fetch(r);if(x.ok)return x;}catch{}return c.match('./index.html');}return await c.match(r,{ignoreSearch:true})||fetch(r);})());});
