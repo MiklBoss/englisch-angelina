@@ -1,7 +1,7 @@
 // Replace only this app's static cache. No reload of an active lesson or draft.
 const PREFIX = 'englisch-angelina-';
-const CACHE = PREFIX + 'device-9ba767906b7e';
-const ASSETS = ["./", "./Angelina_English_5_offline.html", "./family-adapter.js", "./family-learning.js", "./icons/icon-192.png", "./icons/icon-512.png", "./index.html", "./manifest.webmanifest", "./pwa.js", "./family-learning-v3.js?v=f7f95edbed45", "./vendor/jsQR-1.4.0.js"];
+const CACHE = PREFIX + 'device-cbc8f540b0e2';
+const ASSETS = ["./", "./Angelina_English_5_offline.html", "./family-adapter.js", "./family-learning.js", "./icons/icon-192.png", "./icons/icon-512.png", "./index.html", "./manifest.webmanifest","./install.webmanifest", "./pwa.js", "./family-learning-v3.js?v=f7f95edbed45", "./vendor/jsQR-1.4.0.js"];
 self.addEventListener('install',event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())
 ));
